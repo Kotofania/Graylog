@@ -1,0 +1,16 @@
+name: Fetch ES package
+on: workflow_dispatch
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download from Elastic
+        run: curl -L -o elasticsearch-oss-7.10.2-x86_64.rpm https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-oss-7.10.2-x86_64.rpm
+      - name: Verify
+        run: ls -lh elasticsearch-oss-7.10.2-x86_64.rpm && file elasticsearch-oss-7.10.2-x86_64.rpm
+      - name: Upload as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: elasticsearch-oss-rpm
+          path: elasticsearch-oss-7.10.2-x86_64.rpm
